@@ -10,3 +10,6 @@ waste_stations.json
 .env
 # Virtual environments
 .venv
+waste_stations.json
+waste_station_data
+waste.log
