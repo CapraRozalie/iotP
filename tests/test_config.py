@@ -15,7 +15,8 @@ ENV_VARS = (
     "GOLEMIO_LATLNG",
     "GOLEMIO_RANGE",
     "GOLEMIO_PAGE_LIMIT",
-    "HTTP_TIMEOUT",
+    "HTTP_CONNECT_TIMEOUT",
+    "HTTP_READ_TIMEOUT",
     "OUTPUT_DIR",
     "TB_HOST",
     "TB_PORT",
@@ -41,7 +42,8 @@ def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     assert s.golemio_latlng == "50.124935,14.457204"
     assert s.golemio_range == 1000
     assert s.golemio_page_limit == 5
-    assert s.http_timeout == 30.0
+    assert s.http_connect_timeout == 10.0
+    assert s.http_read_timeout == 120.0
     assert s.output_dir == Path("waste_station_data")
     assert s.xml_file == Path("waste_station_data/waste_stations.xml")
     assert s.tb_host is None
