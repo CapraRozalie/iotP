@@ -1,0 +1,48 @@
+# ThingsBoard + the waste station collector.
+#
+# Before the first `docker compose up -d --build`:
+#   docker stop mytb && docker rm mytb      # frees ports 8080 and 1883
+#   crontab -e                              # remove the old main.py cron job
+#
+# ThingsBoard keeps using the existing ~/.mytb-data and ~/.mytb-logs (owned by 799:799),
+# so devices, the gateway token, dashboards and history carry over.
+
+services:
+  thingsboard:
+    image: thingsboard/tb-postgres
+    restart: unless-stopped
+    # Published on localhost only: the collector uses the internal Docker network, and
+    # Docker-published ports bypass ufw. Drop "127.0.0.1:" only if other devices on the
+    # network must reach the UI or publish over MQTT.
+    ports:
+      - "127.0.0.1:8080:9090"   # web UI: http://localhost:8080
+      - "127.0.0.1:1883:1883"   # MQTT
+    volumes:
+      - ${HOME}/.mytb-data:/data
+      - ${HOME}/.mytb-logs:/var/log/thingsboard
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  collector:
+    build:
+      context: .
+      args:
+        # Run as your own uid/gid so ./waste_station_data stays writable.
+        # `make up` sets these; with plain docker compose, export them (see README).
+        UID: ${HOST_UID:-1000}
+        GID: ${HOST_GID:-1000}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TB_HOST: thingsboard   # overrides TB_HOST=localhost from .env
+      TB_PORT: "1883"
+    volumes:
+      - ./waste_station_data:/app/waste_station_data
+    depends_on:
+      - thingsboard
+    # SIGTERM lets the current run finish; give it time before Docker sends SIGKILL.
+    stop_grace_period: 30s
+    logging: *logging

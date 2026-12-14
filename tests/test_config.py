@@ -143,3 +143,14 @@ def test_settings_are_immutable(monkeypatch: pytest.MonkeyPatch) -> None:
 
     with pytest.raises(ValidationError):
         s.tb_port = 1  # type: ignore[misc]
+
+
+def test_env_example_documents_every_setting() -> None:
+    """`.env.example` must mention every setting (commented-out lines count)."""
+    import re
+
+    from iot_project.config import Settings
+
+    example = Path(__file__).parents[1] / ".env.example"
+    documented = set(re.findall(r"^#?\s*([A-Z][A-Z0-9_]+)=", example.read_text(), re.MULTILINE))
+    assert documented == {name.upper() for name in Settings.model_fields}

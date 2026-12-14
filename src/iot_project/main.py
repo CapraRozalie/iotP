@@ -1,191 +1,141 @@
+"""Entrypoint: `python -m iot_project.main [--once] [-v]`.
+
+Without `--once` the collector runs every `INTERVAL_SECONDS` until SIGTERM or SIGINT.
+A failed run is logged and the next interval tries again, so the loop never dies.
+
+Exit codes: 0 success, 1 a step failed (`--once` only), 2 invalid configuration,
+130 forced stop (second Ctrl+C / SIGTERM while a run is in progress).
 """
-Golemio waste stations -> local XML + ThingsBoard.
 
-Tracked parameters per container:
-    fill level, timestamp, next collection date, waste category
+from __future__ import annotations
 
-.env:
-    GOLEMIO_API_KEY=...
-    TB_HOST=thingsboard.cloud        # or your server
-    TB_PORT=1883
-    TB_GATEWAY_TOKEN=...             # access token of a device with "Is gateway" enabled
-
-Install:
-    pip install requests python-dotenv paho-mqtt
-"""
-import os
+import argparse
+import logging
+import signal
 import sys
-import json
+import threading
 import time
-import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from collections.abc import Callable, Sequence
+from types import FrameType
 
-import requests
-import paho.mqtt.client as mqtt
-from dotenv import load_dotenv
+from iot_project import __version__
+from iot_project.config import ConfigError, Settings, load_settings
+from iot_project.service import RunResult, run_once
 
-# ==========================================
-# 1. CONFIGURATION
-# ==========================================
+log = logging.getLogger("iot_project")
 
-load_dotenv()
+LOG_FORMAT = "%(asctime)s %(levelname)-7s %(name)s: %(message)s"
 
-API_KEY = os.getenv("GOLEMIO_API_KEY")
-TB_HOST = os.getenv("TB_HOST")
-TB_PORT = int(os.getenv("TB_PORT", "1883"))
-TB_TOKEN = os.getenv("TB_GATEWAY_TOKEN")
-
-if not API_KEY:
-    sys.exit("GOLEMIO_API_KEY not found in .env")
-
-URL = "https://api.golemio.cz/v2/sortedwastestations"
-HEADERS = {"X-Access-Token": API_KEY, "Accept": "application/json"}
-
-PARAMS = {"latlng": "50.124935,14.457204", "range": 1000, "limit": 5}
-
-OUTPUT_DIR = "waste_station_data"
-XML_FILE = os.path.join(OUTPUT_DIR, "waste_stations.xml")
-os.makedirs(OUTPUT_DIR, exist_ok=True)
+EXIT_OK = 0
+EXIT_RUN_FAILED = 1
+EXIT_CONFIG = 2
+EXIT_FORCED = 130
 
 
-# ==========================================
-# 2. FETCH ALL STATIONS (paginated)
-# ==========================================
-
-print("Fetching waste station data...")
-
-all_features = []
-offset = 0
-
-while True:
-    response = requests.get(
-        URL, headers=HEADERS,
-        params={**PARAMS, "offset": offset}, timeout=30,
+def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        prog="python -m iot_project.main",
+        description="Collect Golemio waste station data and export it to XML and ThingsBoard.",
     )
-    response.raise_for_status()
-    features = response.json().get("features", [])
-    if not features:
-        break
-    all_features.extend(features)
-    print(f"Retrieved {len(all_features)} stations...")
-    if len(features) < PARAMS["limit"]:
-        break
-    offset += PARAMS["limit"]
-
-print(f"Total stations retrieved: {len(all_features)}")
+    parser.add_argument(
+        "--once", action="store_true", help="run a single collection and exit (default: loop)"
+    )
+    parser.add_argument("-v", "--verbose", action="store_true", help="debug logging")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    return parser.parse_args(argv)
 
 
-# ==========================================
-# 3. EXTRACT + SAVE AS XML
-# ==========================================
+def configure_logging(verbose: bool) -> None:
+    """Log to stderr with timestamps. Keeps any handler already installed (e.g. by pytest)."""
+    logging.basicConfig(format=LOG_FORMAT)  # no-op if the root logger has handlers
+    logging.getLogger().setLevel(logging.DEBUG if verbose else logging.INFO)
+    if not verbose:  # urllib3 logs every retry at WARNING anyway; skip its INFO noise
+        logging.getLogger("urllib3").setLevel(logging.WARNING)
 
-def add(parent, tag, value):
-    if value is not None:
-        ET.SubElement(parent, tag).text = str(value)
+
+def install_signal_handlers(stop: threading.Event) -> None:
+    """First SIGTERM/SIGINT: finish the current run, then exit. Second one: exit now."""
+
+    def handle(signum: int, _frame: FrameType | None) -> None:
+        name = signal.Signals(signum).name
+        if stop.is_set():
+            log.warning("Received %s again - exiting immediately.", name)
+            raise SystemExit(EXIT_FORCED)
+        log.info("Received %s - stopping after the current run.", name)
+        stop.set()
+
+    signal.signal(signal.SIGTERM, handle)
+    signal.signal(signal.SIGINT, handle)
 
 
-def to_ms(iso):
-    """ISO timestamp -> epoch milliseconds (now if missing/invalid)."""
+def safe_run(settings: Settings, runner: Callable[[Settings], RunResult]) -> bool:
+    """Run once; never raise (except SystemExit/KeyboardInterrupt). Returns success."""
+    started = time.monotonic()
     try:
-        return int(datetime.fromisoformat(
-            iso.replace("Z", "+00:00")).timestamp() * 1000)
-    except (AttributeError, ValueError):
-        return int(time.time() * 1000)
-
-
-root = ET.Element("wasteStations", {
-    "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-})
-
-tb_telemetry = {}   # device name -> [ {ts, values} ]
-tb_attributes = {}  # device name -> {attrs}
-
-for feature in all_features:
-    props = feature.get("properties", {})
-    coords = (feature.get("geometry") or {}).get("coordinates") or [None, None]
-    lon = coords[0]
-    lat = coords[1] if len(coords) > 1 else None
-
-    st = ET.SubElement(root, "station", {"id": str(props.get("id"))})
-    add(st, "name", props.get("name"))
-    add(st, "latitude", lat)
-    add(st, "longitude", lon)
-
-    for c in props.get("containers", []):
-        m = c.get("last_measurement") or {}
-        cleaning = c.get("cleaning_frequency") or {}
-
-        fill = m.get("percent_calculated")
-        timestamp = m.get("measured_at_utc")
-        next_pick = cleaning.get("next_pick")
-        category = (c.get("trash_type") or {}).get("description")
-
-        ce = ET.SubElement(st, "container", {"id": str(c.get("container_id"))})
-        add(ce, "waste_category", category)
-        add(ce, "fill_level", fill)
-        add(ce, "timestamp", timestamp)
-        add(ce, "next_collection", next_pick)
-
-        # Only containers with a sensor reading go to ThingsBoard
-        if c.get("is_monitored") and fill is not None:
-            dev = f"waste_{c.get('container_id')}"
-            values = {"fill_level": fill}
-            if next_pick is not None:
-                values["next_collection"] = str(next_pick)
-            tb_telemetry[dev] = [{"ts": int(time.time() * 1000), "values": {
-                **values,
-                "measured_at": timestamp or "",
-            }}]
-            tb_attributes[dev] = {
-                "waste_category": category,
-                "station_name": props.get("name"),
-                "latitude": lat,
-                "longitude": lon,
-            }
-
-ET.indent(root)
-ET.ElementTree(root).write(XML_FILE, encoding="utf-8", xml_declaration=True)
-print(f"Saved XML: {XML_FILE}")
-
-
-# ==========================================
-# 4. PUSH TO THINGSBOARD (MQTT gateway API)
-# ==========================================
-
-if not (TB_HOST and TB_TOKEN):
-    print("TB_HOST / TB_GATEWAY_TOKEN not set - skipping ThingsBoard upload.")
-elif not tb_telemetry:
-    print("No monitored containers with measurements - nothing to upload.")
-else:
-    connected = {"rc": None}
-
-
-    def on_connect(client, userdata, flags, reason_code, properties):
-        connected["rc"] = reason_code
-        print("MQTT connect result:", reason_code)
-
-
-    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
-    client.username_pw_set(TB_TOKEN)
-    client.on_connect = on_connect
-    client.connect(TB_HOST, TB_PORT, keepalive=60)
-    client.loop_start()
-
-    for _ in range(100):  # wait up to 10 s for the login result
-        if connected["rc"] is not None:
-            break
-        time.sleep(0.1)
-
-    if connected["rc"] is None or connected["rc"].is_failure:
-        print("Could not log in to ThingsBoard - check TB_GATEWAY_TOKEN and that the container is fully started.")
+        result = runner(settings)
+    except Exception:
+        log.exception("Run crashed unexpectedly")
+        return False
+    elapsed = time.monotonic() - started
+    if result.ok:
+        log.info(
+            "Run OK in %.1f s: %d stations, %d readings, exported to %s%s.",
+            elapsed,
+            result.stations,
+            result.readings,
+            ", ".join(result.succeeded) or "nothing",
+            f" (skipped: {', '.join(result.skipped)})" if result.skipped else "",
+        )
     else:
-        for topic, payload in (("v1/gateway/attributes", tb_attributes),
-                               ("v1/gateway/telemetry", tb_telemetry)):
-            info = client.publish(topic, json.dumps(payload), qos=1)
-            info.wait_for_publish(timeout=15)
-            print(f"{topic}: {'ok' if info.is_published() else 'NOT confirmed'}")
-        print(f"Sent {len(tb_telemetry)} containers to ThingsBoard.")
+        problems = [f"fetch: {result.fetch_error}"] if result.fetch_error else []
+        problems += [f"{name}: {err}" for name, err in result.failed.items()]
+        log.error("Run FAILED in %.1f s - %s", elapsed, "; ".join(problems))
+    return result.ok
 
-    client.loop_stop()
-    client.disconnect()
-print("DONE!")
+
+def run_loop(
+    settings: Settings,
+    stop: threading.Event,
+    runner: Callable[[Settings], RunResult] = run_once,
+) -> None:
+    """Run every `interval_seconds` (start to start) until `stop` is set."""
+    interval = settings.interval_seconds
+    log.info("Starting collector loop, every %d s. Ctrl+C or SIGTERM to stop.", interval)
+    while not stop.is_set():
+        started = time.monotonic()
+        safe_run(settings, runner)
+        wait = max(0.0, interval - (time.monotonic() - started))
+        if wait == 0:
+            log.warning("Run took longer than the %d s interval; starting the next now.", interval)
+        else:
+            log.info("Next run in %.0f s.", wait)
+        stop.wait(wait)
+    log.info("Collector stopped.")
+
+
+def main(
+    argv: Sequence[str] | None = None,
+    *,
+    runner: Callable[[Settings], RunResult] = run_once,
+    stop: threading.Event | None = None,
+) -> int:
+    args = parse_args(argv)
+    configure_logging(args.verbose)
+
+    try:
+        settings = load_settings()
+    except ConfigError as exc:
+        log.error("%s", exc)
+        return EXIT_CONFIG
+
+    if args.once:
+        return EXIT_OK if safe_run(settings, runner) else EXIT_RUN_FAILED
+
+    stop = stop if stop is not None else threading.Event()
+    install_signal_handlers(stop)
+    run_loop(settings, stop, runner)
+    return EXIT_OK
+
+
+if __name__ == "__main__":
+    sys.exit(main())

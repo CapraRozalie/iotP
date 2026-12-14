@@ -1,0 +1,27 @@
+# Keep the build context small and free of secrets.
+.git
+.gitignore
+.github
+.idea
+.vscode
+.venv
+.env
+.env.*
+!.env.example
+waste_station_data
+waste_stations.json
+*.log
+tests
+**/__pycache__
+**/*.py[oc]
+**/*.egg-info
+build
+dist
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+Dockerfile
+docker-compose.yml
+Makefile
