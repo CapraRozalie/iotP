@@ -18,10 +18,19 @@ log = logging.getLogger(__name__)
 RETRY_STATUSES = (429, 500, 502, 503, 504)
 
 
+class PaginationError(RuntimeError):
+    """The API kept returning full pages beyond `GOLEMIO_MAX_PAGES`."""
+
+
 def build_retry() -> Retry:
-    """Retry transient failures on GET: up to 4 times, waiting 2 s, 4 s, 8 s, ... between."""
+    """Retry transient failures on GET: up to 4 times, waiting 2 s, 4 s, 8 s, ... between.
+
+    A read timeout is retried only once: each attempt can already take the full read
+    timeout (120 s by default), so more retries could block a run for ~10 minutes.
+    """
     return Retry(
         total=4,
+        read=1,
         backoff_factor=2,
         status_forcelist=RETRY_STATUSES,
         allowed_methods=frozenset({"GET"}),
@@ -80,14 +89,25 @@ class GolemioClient:
         return FeatureCollection.model_validate(response.json()).features
 
     def fetch_all(self) -> list[Feature]:
-        """Fetch every page: stop at an empty page or one shorter than the page limit."""
+        """Fetch every page: stop at an empty page or one shorter than the page limit.
+
+        Raises `PaginationError` if there are more than `golemio_max_pages` pages, so an API that
+        ignores `offset` cannot keep the collector looping forever.
+        """
         limit = self._settings.golemio_page_limit
+        max_pages = self._settings.golemio_max_pages
         all_features: list[Feature] = []
         offset = 0
-        while True:
+        # One request past the limit tells "exactly max_pages pages" from "too many".
+        for page in range(max_pages + 1):
             features = self.fetch_page(offset)
             if not features:
                 break
+            if page == max_pages:
+                raise PaginationError(
+                    f"More than {max_pages} full pages ({len(all_features)}+ stations); "
+                    "raise GOLEMIO_MAX_PAGES if that many stations are expected"
+                )
             all_features.extend(features)
             log.info("Retrieved %d stations...", len(all_features))
             if len(features) < limit:

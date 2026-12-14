@@ -29,6 +29,9 @@ class Settings(BaseSettings):
     golemio_latlng: str = "50.124935,14.457204"
     golemio_range: int = Field(default=1000, gt=0, description="Search radius in metres.")
     golemio_page_limit: int = Field(default=5, gt=0, description="Stations per API page.")
+    golemio_max_pages: int = Field(
+        default=100, gt=0, description="Safety stop: fail if paging goes on longer than this."
+    )
     http_connect_timeout: float = Field(default=10.0, gt=0, description="Seconds to connect.")
     http_read_timeout: float = Field(default=120.0, gt=0, description="Seconds to wait for data.")
 

@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import threading
+import time
 from collections.abc import Iterator
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, HTTPServer, ThreadingHTTPServer
 from typing import Any
 from unittest import mock
 
@@ -14,7 +16,7 @@ import requests
 from requests.adapters import HTTPAdapter
 
 from iot_project.config import Settings
-from iot_project.golemio import GolemioClient
+from iot_project.golemio import GolemioClient, PaginationError
 
 URL = "https://api.example.test/v2/sortedwastestations"
 
@@ -119,6 +121,51 @@ def test_request_parameters(settings: Settings, session: requests.Session) -> No
     assert session.headers["Accept"] == "application/json"
 
 
+# --- max pages guard ----------------------------------------------------------------
+
+
+@pytest.fixture
+def two_page_settings() -> Settings:
+    return Settings(
+        _env_file=None,
+        golemio_api_key="k",
+        golemio_url=URL,
+        golemio_page_limit=5,
+        golemio_max_pages=2,
+    )
+
+
+def test_exactly_max_pages_is_fine(two_page_settings: Settings, session: requests.Session) -> None:
+    result, get = fetch(two_page_settings, session, [page(5), page(5, 5), page(0)])
+    assert len(result) == 10
+    assert offsets(get) == [0, 5, 10]
+
+
+def test_short_last_page_within_limit(
+    two_page_settings: Settings, session: requests.Session
+) -> None:
+    result, get = fetch(two_page_settings, session, [page(5), page(2, 5)])
+    assert len(result) == 7
+    assert get.call_count == 2
+
+
+def test_too_many_pages_raises(two_page_settings: Settings, session: requests.Session) -> None:
+    with pytest.raises(PaginationError, match="More than 2 full pages"):
+        fetch(two_page_settings, session, [page(5), page(5, 5), page(5, 10)])
+
+
+def test_api_ignoring_offset_does_not_loop_forever(
+    two_page_settings: Settings, session: requests.Session
+) -> None:
+    with (
+        mock.patch.object(session, "get", side_effect=lambda *a, **k: page(5)) as get,
+        GolemioClient(two_page_settings, session) as client,
+        pytest.raises(PaginationError),
+    ):
+        client.fetch_all()
+    assert get.call_count == 3
+
+
 # --- errors -------------------------------------------------------------------------
 
 
@@ -147,6 +194,7 @@ def test_retry_configuration(settings: Settings, session: requests.Session) -> N
         assert isinstance(adapter, HTTPAdapter)
         retry = adapter.max_retries
         assert retry.total == 4
+        assert retry.read == 1
         assert retry.backoff_factor == 2
         assert set(retry.status_forcelist or ()) == {429, 500, 502, 503, 504}
         assert retry.allowed_methods == frozenset({"GET"})
@@ -217,3 +265,42 @@ def test_retries_transient_503(flaky_server: tuple[str, list[int]]) -> None:
 
     assert sent == [503, 200]
     assert len(result) == 1
+
+
+@pytest.fixture
+def slow_server() -> Iterator[tuple[str, list[float]]]:
+    """Never answers within the client's read timeout. Records each request's arrival."""
+    arrivals: list[float] = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            arrivals.append(time.monotonic())
+            time.sleep(0.5)
+            with contextlib.suppress(OSError):  # client has given up by now
+                self.send_response(200)
+                self.end_headers()
+
+        def log_message(self, *args: Any) -> None:
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    server.daemon_threads = True
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{server.server_port}/v2/sortedwastestations", arrivals
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_read_timeout_retried_only_once(slow_server: tuple[str, list[float]]) -> None:
+    url, arrivals = slow_server
+    s = Settings(_env_file=None, golemio_api_key="k", golemio_url=url, http_read_timeout=0.1)
+    session = requests.Session()
+    session.trust_env = False
+
+    with GolemioClient(s, session) as client, pytest.raises(requests.RequestException):
+        client.fetch_all()
+
+    assert len(arrivals) == 2  # first attempt + one retry, not 1 + 4

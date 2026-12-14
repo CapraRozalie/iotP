@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
 from typing import Any
 
 import pytest
+from pydantic import ValidationError
 
 from iot_project.models import (
     ContainerReading,
@@ -247,3 +249,89 @@ def test_reading_is_frozen() -> None:
     (r,) = to_readings([feature()])
     with pytest.raises(AttributeError):
         r.fill_level = 1  # type: ignore[misc]
+
+
+# --- tolerance: one bad record must not lose the page -------------------------------
+
+
+def test_fixture_parses_without_warnings(
+    raw: dict[str, Any], caplog: pytest.LogCaptureFixture
+) -> None:
+    with caplog.at_level(logging.WARNING, logger="iot_project.models"):
+        FeatureCollection.model_validate(raw)
+    assert caplog.records == []
+
+
+def test_null_is_monitored_is_false() -> None:
+    f = Feature.model_validate({"properties": {"containers": [{"is_monitored": None}]}})
+    (r,) = to_readings([f])
+    assert r.is_monitored is False
+
+
+def test_null_inside_coordinates() -> None:
+    f = feature(geometry={"type": "Point", "coordinates": [14.5, None]})
+    assert f.lon_lat == (14.5, None)
+
+
+@pytest.mark.parametrize("container_id", ["A12", "1316"])
+def test_string_container_id_is_kept(container_id: str) -> None:
+    f = Feature.model_validate({"properties": {"containers": [{"container_id": container_id}]}})
+    (r,) = to_readings([f])
+    assert r.container_id == container_id
+
+
+def test_invalid_container_is_skipped_and_logged(caplog: pytest.LogCaptureFixture) -> None:
+    data = {
+        "properties": {
+            "id": 7,
+            "containers": [
+                {"container_id": 1},
+                {"container_id": 2, "is_monitored": "maybe"},
+                {"container_id": 3, "last_measurement": {"percent_calculated": "lots"}},
+                "not-an-object",
+                {"container_id": 4},
+            ],
+        }
+    }
+    with caplog.at_level(logging.WARNING, logger="iot_project.models"):
+        f = Feature.model_validate(data)
+
+    assert [c.container_id for c in f.properties.containers] == [1, 4]
+    messages = [r.getMessage() for r in caplog.records]
+    assert len(messages) == 3
+    assert "container in station 7 #1 (id=2)" in messages[0]
+    assert "is_monitored" in messages[0]
+    assert "#2 (id=3)" in messages[1]
+    assert "last_measurement.percent_calculated" in messages[1]
+    assert "#3 (id=None)" in messages[2]
+
+
+def test_invalid_station_is_skipped_and_logged(caplog: pytest.LogCaptureFixture) -> None:
+    data = {
+        "features": [
+            {"properties": {"id": 1}},
+            {"properties": {"id": "not-a-number"}},
+            {"properties": {"id": 3}},
+        ]
+    }
+    with caplog.at_level(logging.WARNING, logger="iot_project.models"):
+        fc = FeatureCollection.model_validate(data)
+
+    assert [f.properties.id for f in fc.features] == [1, 3]
+    (record,) = caplog.records
+    assert "station #1 (id=not-a-number)" in record.getMessage()
+
+
+def test_invalid_geometry_keeps_station(caplog: pytest.LogCaptureFixture) -> None:
+    with caplog.at_level(logging.WARNING, logger="iot_project.models"):
+        f = feature(geometry={"type": "Point", "coordinates": ["east", "north"]})
+
+    assert f.geometry is None
+    assert f.lon_lat == (None, None)
+    assert len(to_readings([f])) == 1
+    assert "geometry" in caplog.records[0].getMessage()
+
+
+def test_features_of_wrong_type_still_rejected() -> None:
+    with pytest.raises(ValidationError):
+        FeatureCollection.model_validate({"features": "oops"})

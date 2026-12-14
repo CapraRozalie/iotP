@@ -56,7 +56,7 @@ class Payloads:
     attributes: Attributes = field(default_factory=dict)
 
 
-def device_name(container_id: int | None) -> str:
+def device_name(container_id: int | str | None) -> str:
     return f"waste_{container_id}"
 
 
