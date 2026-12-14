@@ -49,48 +49,54 @@ again, so the loop never dies.
 
 ## Quick start (Docker)
 
-**Requirements:** Docker Engine with the Compose plugin, and a
-[Golemio API key](https://api.golemio.cz/api-keys).
+**Requirements:** Linux (or macOS) with `git`, `make`, `sudo`, Docker Engine with the Compose
+plugin, and a [Golemio API key](https://api.golemio.cz/api-keys).
 
 > **Linux and Docker Desktop:** use the native Docker Engine (`docker context use default`).
 > With Docker Desktop's file sharing, ThingsBoard cannot access its `799:799`-owned data
 > folder and fails with `Permission denied` (see [Troubleshooting](#troubleshooting)).
 
-### 1. Prepare the folders and configuration
+### 1. Set up
 
 ```bash
 git clone <repo-url> iot-project && cd iot-project
-
-# ThingsBoard runs as uid 799 and stores its database and logs here
-mkdir -p ~/.mytb-data ~/.mytb-logs
-sudo chown -R 799:799 ~/.mytb-data ~/.mytb-logs
-
-cp .env.example .env
-# edit .env: set GOLEMIO_API_KEY (the ThingsBoard token comes in step 3)
+make setup
 ```
+
+`make setup` is safe to run again at any time: it never overwrites `.env` or existing data. It:
+
+- creates `.env` from `.env.example`
+- creates ThingsBoard's data folders `~/.mytb-data` and `~/.mytb-logs`, owned by uid `799`
+  (ThingsBoard's user). This step **asks for your sudo password**.
+- creates `waste_station_data/` for the XML output
+- checks that Docker is usable and that the Docker context isn't Docker Desktop
+
+Then edit `.env` and set `GOLEMIO_API_KEY`. Leave `TB_GATEWAY_TOKEN` empty for now; it comes
+in step 3.
 
 ### 2. Start ThingsBoard and the collector
 
 ```bash
 make up
+make logs        # Ctrl+C to stop following
 ```
 
-`make up` builds the collector to run as your own uid/gid, so it can write
-`waste_station_data/`. Without `make`, do the same by hand:
+`make up` first re-runs the checks and stops with a clear message if something is missing. It
+then builds the collector to run as your own uid/gid, so it can write `waste_station_data/`.
+Without `make`, run `scripts/setup.sh --check`, then
+`HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose up -d --build`.
 
-```bash
-HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose up -d --build
-```
-
-ThingsBoard takes 1–2 minutes to start the first time. Until it's ready, the collector logs
-`Cannot reach ThingsBoard` but still writes the XML. That's expected.
+Until the token is set, every run logs `TB_HOST / TB_GATEWAY_TOKEN not set - skipping
+ThingsBoard upload` and `Run OK ... exported to xml`. The XML is already being written.
+ThingsBoard takes 1–2 minutes to start the first time.
 
 ### 3. Create the gateway device in ThingsBoard
 
 1. Open <http://localhost:8080> and log in as the tenant administrator. On a fresh install
    that's `tenant@thingsboard.org` / `tenant`; change the password.
 2. Go to **Entities → Devices → + → Add new device**:
-   - Name: e.g. `waste-gateway`
+   - Name: e.g. `golemio-gateway`. Don't start it with `waste`: ThingsBoard's name filter treats
+     `_` as a wildcard, so the gateway would show up in the `containers` alias below.
    - Tick **Is gateway**. This is required: the collector uses the gateway API to create one
      device per container.
    - Click **Add**.
@@ -98,8 +104,8 @@ ThingsBoard takes 1–2 minutes to start the first time. Until it's ready, the c
 4. Put the token in `.env` as `TB_GATEWAY_TOKEN=...`, then run:
 
    ```bash
-   docker compose up -d collector     # recreates the collector with the new .env
-   docker compose logs -f collector   # wait for "Run OK ... exported to xml, thingsboard"
+   make up          # recreates the collector with the new .env
+   make logs        # wait for "Run OK ... exported to xml, thingsboard"
    ```
 
 Devices named `waste_<container_id>` now appear under **Entities → Devices**.
@@ -223,7 +229,7 @@ end-to-end test that starts the real collector process and stops it with SIGTERM
 | Collector: `ThingsBoard login failed: Not authorized` | Wrong `TB_GATEWAY_TOKEN`. Copy it again from the device, then run `docker compose up -d collector`. |
 | Connected, but no `waste_...` devices appear | The device doesn't have **Is gateway** ticked. Edit the device and enable it, or create a new gateway device and use its token. |
 | `docker compose up`: port 8080 or 1883 `already in use` | Another ThingsBoard is running, e.g. an old `mytb` container: `docker stop mytb && docker rm mytb`. |
-| ThingsBoard log: `initdb ... /data/db: Permission denied` | The data folder isn't owned by `799:799`, or you're on Docker Desktop. Run `docker compose down`, then `sudo chown -R 799:799 ~/.mytb-data ~/.mytb-logs`, then `docker context use default`. |
+| ThingsBoard log: `initdb ... /data/db: Permission denied` | The data folder isn't owned by `799:799`, or you're on Docker Desktop. Run `docker compose down`, then `make setup` (it fixes the owner and flags Docker Desktop), then `make up`. |
 | Collector: `PermissionError` writing `waste_station_data/waste_stations.xml` | The image was built for another uid. Rebuild with `make up`, or `HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose up -d --build`. If Docker created `waste_station_data/` as root, run `sudo chown $(id -u):$(id -g) waste_station_data` first. |
 | `Fetching from Golemio failed: ... Read timed out` | Golemio is slow. Each page is retried once more after a read timeout, and the next run tries again. Raise `HTTP_READ_TIMEOUT` if it happens often. |
 | `Fetching from Golemio failed: 401` / `403` | Missing or invalid `GOLEMIO_API_KEY`. |

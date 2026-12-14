@@ -1,6 +1,6 @@
 # Developer commands. Everything runs inside the uv-managed .venv (`make install` first).
 .DEFAULT_GOAL := help
-.PHONY: help install lint format typecheck test check run once up down logs clean
+.PHONY: help setup install lint format typecheck test check run once up down logs clean
 
 UV  ?= uv
 RUN := $(UV) run --frozen
@@ -11,6 +11,9 @@ export HOST_GID ?= $(shell id -g)
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
+
+setup: ## First-time setup for Docker: .env, data folders (sudo), checks
+	./scripts/setup.sh
 
 install: ## Create .venv with runtime + dev dependencies from uv.lock
 	$(UV) sync --frozen --extra dev
@@ -37,7 +40,8 @@ run: ## Run the collector loop locally (Ctrl+C to stop)
 once: ## Run a single collection locally
 	$(RUN) python -m iot_project.main --once
 
-up: ## Build and start ThingsBoard + collector with Docker Compose
+up: ## Check the setup, then build and start ThingsBoard + collector
+	./scripts/setup.sh --check
 	docker compose up -d --build
 
 down: ## Stop the Compose stack (data is kept)
