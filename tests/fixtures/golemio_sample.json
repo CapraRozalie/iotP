@@ -1,0 +1,1201 @@
+{
+    "features": [
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    14.50767979348467,
+                    50.141753958661766
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "accessibility": {
+                    "description": "volně",
+                    "id": 1
+                },
+                "containers": [
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P4W",
+                            "frequency": 4,
+                            "id": 14
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Papír",
+                            "id": 5
+                        },
+                        "ksnko_id": 1316,
+                        "container_id": 1316,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P4W",
+                            "frequency": 4,
+                            "id": 14,
+                            "pick_days": "Út, Čt, So, Ne",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Multikomoditní sběr",
+                            "id": 9
+                        },
+                        "ksnko_id": 36702,
+                        "container_id": 36702,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 61,
+                            "pick_days": "Pá",
+                            "next_pick": "2026-12-04"
+                        },
+                        "container_type": "1100 mini H SV",
+                        "trash_type": {
+                            "description": "Kovy",
+                            "id": 3
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T17:29:01.000Z",
+                            "percent_calculated": 45,
+                            "prediction_utc": "2026-11-24T14:45:00.000Z"
+                        },
+                        "last_pick": "2026-10-23T05:28:19.000Z",
+                        "ksnko_id": 42952,
+                        "container_id": 42952,
+                        "sensor_code": "42952",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_4225646483",
+                        "is_monitored": true
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 21,
+                            "pick_days": "Po",
+                            "next_pick": "2026-11-16"
+                        },
+                        "container_type": "1100 mini H SV",
+                        "trash_type": {
+                            "description": "Barevné sklo",
+                            "id": 1
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T19:13:55.000Z",
+                            "percent_calculated": 10,
+                            "prediction_utc": "2026-12-09T19:13:55.000Z"
+                        },
+                        "last_pick": "2026-11-02T07:13:56.000Z",
+                        "ksnko_id": 1317,
+                        "container_id": 1317,
+                        "sensor_code": "1317",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_806532541",
+                        "is_monitored": true
+                    }
+                ],
+                "district": "praha-18",
+                "id": 251,
+                "is_monitored": true,
+                "name": "Krausova 604",
+                "station_number": "0018/ 001",
+                "updated_at": "2026-11-03T06:25:16.894Z"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    14.510492780099666,
+                    50.14102042099163
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "accessibility": {
+                    "description": "volně",
+                    "id": 1
+                },
+                "containers": [
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P4W",
+                            "frequency": 4,
+                            "id": 14
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Papír",
+                            "id": 5
+                        },
+                        "ksnko_id": 1320,
+                        "container_id": 1320,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P4W",
+                            "frequency": 4,
+                            "id": 14,
+                            "pick_days": "Út, Čt, So, Ne",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Multikomoditní sběr",
+                            "id": 9
+                        },
+                        "ksnko_id": 36704,
+                        "container_id": 36704,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 21,
+                            "pick_days": "Po",
+                            "next_pick": "2026-11-16"
+                        },
+                        "container_type": "1100 mini H SV",
+                        "trash_type": {
+                            "description": "Barevné sklo",
+                            "id": 1
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T17:17:41.000Z",
+                            "percent_calculated": 4,
+                            "prediction_utc": "2026-11-28T18:20:19.000Z"
+                        },
+                        "last_pick": "2026-11-02T08:17:37.000Z",
+                        "ksnko_id": 1321,
+                        "container_id": 1321,
+                        "sensor_code": "1321",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_3666792495",
+                        "is_monitored": true
+                    }
+                ],
+                "district": "praha-18",
+                "id": 252,
+                "is_monitored": true,
+                "name": "Kuželova 579",
+                "station_number": "0018/ 002",
+                "updated_at": "2026-11-03T06:25:16.894Z"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    14.5149014340127,
+                    50.14103613668638
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "accessibility": {
+                    "description": "volně",
+                    "id": 1
+                },
+                "containers": [
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P4W",
+                            "frequency": 4,
+                            "id": 14,
+                            "pick_days": "Po, Čt, So, Ne",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Papír",
+                            "id": 5
+                        },
+                        "ksnko_id": 1325,
+                        "container_id": 1325,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P4W",
+                            "frequency": 4,
+                            "id": 14,
+                            "pick_days": "Út, Čt, So, Ne",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Multikomoditní sběr",
+                            "id": 9
+                        },
+                        "ksnko_id": 36447,
+                        "container_id": 36447,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 41,
+                            "pick_days": "Pá",
+                            "next_pick": "2026-11-06"
+                        },
+                        "container_type": "1100 mini H SV",
+                        "trash_type": {
+                            "description": "Kovy",
+                            "id": 3
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T19:08:48.000Z",
+                            "percent_calculated": 88,
+                            "prediction_utc": "2026-11-07T01:56:21.000Z"
+                        },
+                        "last_pick": "2026-10-09T08:38:05.000Z",
+                        "ksnko_id": 1323,
+                        "container_id": 1323,
+                        "sensor_code": "1323",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_3056366943",
+                        "is_monitored": true
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 21,
+                            "pick_days": "Po",
+                            "next_pick": "2026-11-16"
+                        },
+                        "container_type": "1100 mini H SV",
+                        "trash_type": {
+                            "description": "Barevné sklo",
+                            "id": 1
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T17:21:47.000Z",
+                            "percent_calculated": 6,
+                            "prediction_utc": "2026-11-29T14:16:51.000Z"
+                        },
+                        "last_pick": "2026-11-02T08:21:44.000Z",
+                        "ksnko_id": 1326,
+                        "container_id": 1326,
+                        "sensor_code": "1326",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_4146938140",
+                        "is_monitored": true
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": null,
+                            "frequency": null,
+                            "id": null
+                        },
+                        "container_type": "240 normální HV",
+                        "trash_type": {
+                            "description": "Jedlé tuky a oleje",
+                            "id": 8
+                        },
+                        "ksnko_id": 30429,
+                        "container_id": 30429,
+                        "is_monitored": false
+                    }
+                ],
+                "district": "praha-18",
+                "id": 253,
+                "is_monitored": true,
+                "name": "Letovská 545",
+                "station_number": "0018/ 003",
+                "updated_at": "2026-11-03T06:25:16.894Z"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    14.50878276314244,
+                    50.140192350034205
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "accessibility": {
+                    "description": "volně",
+                    "id": 1
+                },
+                "containers": [
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P3W",
+                            "frequency": 3,
+                            "id": 13,
+                            "pick_days": "Po, Čt, So",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Papír",
+                            "id": 5
+                        },
+                        "ksnko_id": 1330,
+                        "container_id": 1330,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P3W",
+                            "frequency": 3,
+                            "id": 13,
+                            "pick_days": "Po, Čt, So",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Papír",
+                            "id": 5
+                        },
+                        "ksnko_id": 1331,
+                        "container_id": 1331,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P4W",
+                            "frequency": 4,
+                            "id": 14,
+                            "pick_days": "Út, Čt, So, Ne",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Multikomoditní sběr",
+                            "id": 9
+                        },
+                        "ksnko_id": 36707,
+                        "container_id": 36707,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P4W",
+                            "frequency": 4,
+                            "id": 14,
+                            "pick_days": "Út, Čt, So, Ne",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Multikomoditní sběr",
+                            "id": 9
+                        },
+                        "ksnko_id": 36708,
+                        "container_id": 36708,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 41,
+                            "pick_days": "Pá",
+                            "next_pick": "2026-11-06"
+                        },
+                        "container_type": "1100 mini H SV",
+                        "trash_type": {
+                            "description": "Kovy",
+                            "id": 3
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T17:43:08.000Z",
+                            "percent_calculated": 100,
+                            "prediction_utc": "2026-11-03T17:43:08.000Z"
+                        },
+                        "last_pick": "2026-10-09T08:41:06.000Z",
+                        "ksnko_id": 20741,
+                        "container_id": 20741,
+                        "sensor_code": "20741",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_3772044148",
+                        "is_monitored": true
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 41,
+                            "pick_days": "Út",
+                            "next_pick": "2026-11-10"
+                        },
+                        "container_type": "2500 Reflex SV",
+                        "trash_type": {
+                            "description": "Barevné sklo",
+                            "id": 1
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T18:19:10.000Z",
+                            "percent_calculated": 5,
+                            "prediction_utc": "2026-12-21T06:19:10.000Z"
+                        },
+                        "last_pick": "2026-11-03T09:19:08.000Z",
+                        "ksnko_id": 1332,
+                        "container_id": 1332,
+                        "sensor_code": "1332",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_3029463099",
+                        "is_monitored": true
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 41,
+                            "pick_days": "Út",
+                            "next_pick": "2026-11-10"
+                        },
+                        "container_type": "2500 Reflex SV",
+                        "trash_type": {
+                            "description": "Čiré sklo",
+                            "id": 7
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T19:53:25.000Z",
+                            "percent_calculated": 34,
+                            "prediction_utc": "2026-12-15T01:53:25.000Z"
+                        },
+                        "last_pick": "2026-10-13T07:52:44.000Z",
+                        "ksnko_id": 1327,
+                        "container_id": 1327,
+                        "sensor_code": "1327",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_741034141",
+                        "is_monitored": true
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": null,
+                            "frequency": null,
+                            "id": null
+                        },
+                        "container_type": "240 normální HV",
+                        "trash_type": {
+                            "description": "Jedlé tuky a oleje",
+                            "id": 8
+                        },
+                        "ksnko_id": 30430,
+                        "container_id": 30430,
+                        "is_monitored": false
+                    }
+                ],
+                "district": "praha-18",
+                "id": 254,
+                "is_monitored": true,
+                "name": "Místecká 371",
+                "station_number": "0018/ 004",
+                "updated_at": "2026-11-03T06:25:16.894Z"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    14.515104538200237,
+                    50.13984068018206
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "accessibility": {
+                    "description": "volně",
+                    "id": 1
+                },
+                "containers": [
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P3W",
+                            "frequency": 3,
+                            "id": 13,
+                            "pick_days": "Po, Čt, So",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Papír",
+                            "id": 5
+                        },
+                        "ksnko_id": 1336,
+                        "container_id": 1336,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P3W",
+                            "frequency": 3,
+                            "id": 13,
+                            "pick_days": "Út, Čt, So",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Multikomoditní sběr",
+                            "id": 9
+                        },
+                        "ksnko_id": 36448,
+                        "container_id": 36448,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 21,
+                            "pick_days": "Po",
+                            "next_pick": "2026-11-16"
+                        },
+                        "container_type": "1100 mini H SV",
+                        "trash_type": {
+                            "description": "Barevné sklo",
+                            "id": 1
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T17:29:38.000Z",
+                            "percent_calculated": 2,
+                            "prediction_utc": "2026-12-05T08:12:12.000Z"
+                        },
+                        "last_pick": "2026-11-02T08:29:35.000Z",
+                        "ksnko_id": 1337,
+                        "container_id": 1337,
+                        "sensor_code": "1337",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_2841020427",
+                        "is_monitored": true
+                    }
+                ],
+                "district": "praha-18",
+                "id": 255,
+                "is_monitored": true,
+                "name": "Kopřivnická 609",
+                "station_number": "0018/ 005",
+                "updated_at": "2026-11-03T06:25:16.894Z"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    14.507374635591866,
+                    50.13871085218128
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "accessibility": {
+                    "description": "volně",
+                    "id": 1
+                },
+                "containers": [
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P4W",
+                            "frequency": 4,
+                            "id": 14
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Papír",
+                            "id": 5
+                        },
+                        "ksnko_id": 1340,
+                        "container_id": 1340,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P5W",
+                            "frequency": 5,
+                            "id": 15
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Multikomoditní sběr",
+                            "id": 9
+                        },
+                        "ksnko_id": 36449,
+                        "container_id": 36449,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 21,
+                            "pick_days": "Po",
+                            "next_pick": "2026-11-16"
+                        },
+                        "container_type": "1100 mini H SV",
+                        "trash_type": {
+                            "description": "Barevné sklo",
+                            "id": 1
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T19:32:06.000Z",
+                            "percent_calculated": 5,
+                            "prediction_utc": "2026-12-03T04:41:25.000Z"
+                        },
+                        "last_pick": "2026-11-02T07:32:02.000Z",
+                        "ksnko_id": 1341,
+                        "container_id": 1341,
+                        "sensor_code": "1341",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_3149983191",
+                        "is_monitored": true
+                    }
+                ],
+                "district": "praha-18",
+                "id": 256,
+                "is_monitored": true,
+                "name": "Křivoklátská 456",
+                "station_number": "0018/ 006",
+                "updated_at": "2026-11-03T06:25:16.894Z"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    14.510336505079987,
+                    50.13837831997837
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "accessibility": {
+                    "description": "volně",
+                    "id": 1
+                },
+                "containers": [
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P3W",
+                            "frequency": 3,
+                            "id": 13,
+                            "pick_days": "Po, Čt, So",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Papír",
+                            "id": 5
+                        },
+                        "ksnko_id": 1346,
+                        "container_id": 1346,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P4W",
+                            "frequency": 4,
+                            "id": 14,
+                            "pick_days": "Út, Čt, So, Ne",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Multikomoditní sběr",
+                            "id": 9
+                        },
+                        "ksnko_id": 36450,
+                        "container_id": 36450,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 41,
+                            "pick_days": "Pá",
+                            "next_pick": "2026-11-06"
+                        },
+                        "container_type": "1100 mini H SV",
+                        "trash_type": {
+                            "description": "Kovy",
+                            "id": 3
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T17:28:16.000Z",
+                            "percent_calculated": 37,
+                            "prediction_utc": "2026-11-23T14:56:39.000Z"
+                        },
+                        "last_pick": "2026-10-23T05:27:08.000Z",
+                        "ksnko_id": 1344,
+                        "container_id": 1344,
+                        "sensor_code": "1344",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_62506356",
+                        "is_monitored": true
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 41,
+                            "pick_days": "Út",
+                            "next_pick": "2026-12-01"
+                        },
+                        "container_type": "2500 Reflex SV",
+                        "trash_type": {
+                            "description": "Barevné sklo",
+                            "id": 1
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T18:12:16.000Z",
+                            "percent_calculated": 3,
+                            "prediction_utc": "2027-01-08T21:28:24.000Z"
+                        },
+                        "last_pick": "2026-11-03T09:12:15.000Z",
+                        "ksnko_id": 1347,
+                        "container_id": 1347,
+                        "sensor_code": "1347",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_198299112",
+                        "is_monitored": true
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 41,
+                            "pick_days": "Út",
+                            "next_pick": "2026-11-10"
+                        },
+                        "container_type": "2500 Reflex SV",
+                        "trash_type": {
+                            "description": "Čiré sklo",
+                            "id": 7
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T18:12:57.000Z",
+                            "percent_calculated": 2,
+                            "prediction_utc": "2026-12-06T01:36:04.000Z"
+                        },
+                        "last_pick": "2026-11-03T09:12:56.000Z",
+                        "ksnko_id": 1343,
+                        "container_id": 1343,
+                        "sensor_code": "1343",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_131480712",
+                        "is_monitored": true
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": null,
+                            "frequency": null,
+                            "id": null
+                        },
+                        "container_type": "240 normální HV",
+                        "trash_type": {
+                            "description": "Jedlé tuky a oleje",
+                            "id": 8
+                        },
+                        "ksnko_id": 28723,
+                        "container_id": 28723,
+                        "is_monitored": false
+                    }
+                ],
+                "district": "praha-18",
+                "id": 257,
+                "is_monitored": true,
+                "name": "Frýdecká 439",
+                "station_number": "0018/ 007",
+                "updated_at": "2026-11-03T06:25:16.894Z"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    14.516730621431309,
+                    50.138706546555305
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "accessibility": {
+                    "description": "volně",
+                    "id": 1
+                },
+                "containers": [
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P3W",
+                            "frequency": 3,
+                            "id": 13,
+                            "pick_days": "Po, Čt, So",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Papír",
+                            "id": 5
+                        },
+                        "ksnko_id": 1349,
+                        "container_id": 1349,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P4W",
+                            "frequency": 4,
+                            "id": 14,
+                            "pick_days": "Út, Čt, So, Ne",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Multikomoditní sběr",
+                            "id": 9
+                        },
+                        "ksnko_id": 36451,
+                        "container_id": 36451,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 21,
+                            "pick_days": "Po",
+                            "next_pick": "2026-11-16"
+                        },
+                        "container_type": "1100 mini H SV",
+                        "trash_type": {
+                            "description": "Barevné sklo",
+                            "id": 1
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T17:30:49.000Z",
+                            "percent_calculated": 5,
+                            "prediction_utc": "2026-12-14T10:39:28.000Z"
+                        },
+                        "last_pick": "2026-11-02T08:30:43.000Z",
+                        "ksnko_id": 1350,
+                        "container_id": 1350,
+                        "sensor_code": "1350",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_4213057072",
+                        "is_monitored": true
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": null,
+                            "frequency": null,
+                            "id": null
+                        },
+                        "container_type": "240 normální HV",
+                        "trash_type": {
+                            "description": "Jedlé tuky a oleje",
+                            "id": 8
+                        },
+                        "ksnko_id": 30431,
+                        "container_id": 30431,
+                        "is_monitored": false
+                    }
+                ],
+                "district": "praha-18",
+                "id": 258,
+                "is_monitored": true,
+                "name": "Ostravská 626",
+                "station_number": "0018/ 008",
+                "updated_at": "2026-11-03T06:25:16.894Z"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    14.50640422272981,
+                    50.13549209678224
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "accessibility": {
+                    "description": "volně",
+                    "id": 1
+                },
+                "containers": [
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P3W",
+                            "frequency": 3,
+                            "id": 13,
+                            "pick_days": "Po, Čt, So",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Papír",
+                            "id": 5
+                        },
+                        "ksnko_id": 1353,
+                        "container_id": 1353,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P3W",
+                            "frequency": 3,
+                            "id": 13,
+                            "pick_days": "Po, Čt, So",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Papír",
+                            "id": 5
+                        },
+                        "ksnko_id": 41330,
+                        "container_id": 41330,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P4W",
+                            "frequency": 4,
+                            "id": 14,
+                            "pick_days": "Út, Čt, So, Ne",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Multikomoditní sběr",
+                            "id": 9
+                        },
+                        "ksnko_id": 36713,
+                        "container_id": 36713,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P4W",
+                            "frequency": 4,
+                            "id": 14,
+                            "pick_days": "Út, Čt, So, Ne",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Multikomoditní sběr",
+                            "id": 9
+                        },
+                        "ksnko_id": 41331,
+                        "container_id": 41331,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 41,
+                            "pick_days": "Pá",
+                            "next_pick": "2026-11-06"
+                        },
+                        "container_type": "1100 mini H SV",
+                        "trash_type": {
+                            "description": "Kovy",
+                            "id": 3
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T18:02:51.000Z",
+                            "percent_calculated": 100,
+                            "prediction_utc": "2026-11-03T18:02:51.000Z"
+                        },
+                        "last_pick": "2026-07-17T07:12:35.000Z",
+                        "ksnko_id": 26701,
+                        "container_id": 26701,
+                        "sensor_code": "26701",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_1555347817",
+                        "is_monitored": true
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 21,
+                            "pick_days": "Po",
+                            "next_pick": "2026-11-16"
+                        },
+                        "container_type": "1100 mini H SV",
+                        "trash_type": {
+                            "description": "Barevné sklo",
+                            "id": 1
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-08-12T06:08:38.000Z",
+                            "percent_calculated": 3,
+                            "prediction_utc": "2026-09-06T20:18:29.000Z"
+                        },
+                        "last_pick": "2026-08-10T06:08:32.000Z",
+                        "ksnko_id": 1354,
+                        "container_id": 1354,
+                        "sensor_code": "1354",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_3697897239",
+                        "is_monitored": true
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": null,
+                            "frequency": null,
+                            "id": null
+                        },
+                        "container_type": "240 normální HV",
+                        "trash_type": {
+                            "description": "Jedlé tuky a oleje",
+                            "id": 8
+                        },
+                        "ksnko_id": 43426,
+                        "container_id": 43426,
+                        "is_monitored": false
+                    }
+                ],
+                "district": "praha-18",
+                "id": 259,
+                "is_monitored": true,
+                "name": "Rýmařovská 435",
+                "station_number": "0018/ 009",
+                "updated_at": "2026-11-03T06:25:16.894Z"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "coordinates": [
+                    14.51013270873316,
+                    50.13612622987309
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "accessibility": {
+                    "description": "volně",
+                    "id": 1
+                },
+                "containers": [
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P4W",
+                            "frequency": 4,
+                            "id": 14
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Papír",
+                            "id": 5
+                        },
+                        "ksnko_id": 1357,
+                        "container_id": 1357,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P4W",
+                            "frequency": 4,
+                            "id": 14,
+                            "pick_days": "Út, Čt, So, Ne",
+                            "next_pick": "2026-11-05"
+                        },
+                        "container_type": "1100 normální HV",
+                        "trash_type": {
+                            "description": "Multikomoditní sběr",
+                            "id": 9
+                        },
+                        "ksnko_id": 36452,
+                        "container_id": 36452,
+                        "is_monitored": false
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 41,
+                            "pick_days": "Pá",
+                            "next_pick": "2026-11-06"
+                        },
+                        "container_type": "1100 mini H SV",
+                        "trash_type": {
+                            "description": "Kovy",
+                            "id": 3
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T18:57:35.000Z",
+                            "percent_calculated": 97,
+                            "prediction_utc": "2026-11-04T11:19:24.000Z"
+                        },
+                        "last_pick": "2026-10-09T07:57:37.000Z",
+                        "ksnko_id": 36190,
+                        "container_id": 36190,
+                        "sensor_code": "36190",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_224030664",
+                        "is_monitored": true
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": "P1W",
+                            "frequency": 1,
+                            "id": 21,
+                            "pick_days": "Po",
+                            "next_pick": "2026-11-16"
+                        },
+                        "container_type": "1100 mini H SV",
+                        "trash_type": {
+                            "description": "Barevné sklo",
+                            "id": 1
+                        },
+                        "last_measurement": {
+                            "measured_at_utc": "2026-11-03T19:38:58.000Z",
+                            "percent_calculated": 7,
+                            "prediction_utc": "2026-11-24T00:52:00.000Z"
+                        },
+                        "last_pick": "2026-11-02T07:38:56.000Z",
+                        "ksnko_id": 1358,
+                        "container_id": 1358,
+                        "sensor_code": "1358",
+                        "sensor_supplier": "Sensority",
+                        "sensor_id": "Sensority_978014797",
+                        "is_monitored": true
+                    },
+                    {
+                        "cleaning_frequency": {
+                            "duration": null,
+                            "frequency": null,
+                            "id": null
+                        },
+                        "container_type": "240 normální HV",
+                        "trash_type": {
+                            "description": "Jedlé tuky a oleje",
+                            "id": 8
+                        },
+                        "ksnko_id": 28048,
+                        "container_id": 28048,
+                        "is_monitored": false
+                    }
+                ],
+                "district": "praha-18",
+                "id": 260,
+                "is_monitored": true,
+                "name": "Rychnovská 139",
+                "station_number": "0018/ 010",
+                "updated_at": "2026-11-03T06:25:16.894Z"
+            }
+        }
+    ],
+    "type": "FeatureCollection"
+}

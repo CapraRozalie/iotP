@@ -1,15 +1,24 @@
-# Python-generated files
+# Python
 __pycache__/
 *.py[oc]
 build/
 dist/
 wheels/
 *.egg-info
-.idea
-waste_stations.json
+
+# Tooling caches
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Environments and secrets
+.venv/
 .env
-# Virtual environments
-.venv
+
+# Runtime output
+waste_station_data/
 waste_stations.json
-waste_station_data
-waste.log
+*.log
+
+# IDE
+.idea
