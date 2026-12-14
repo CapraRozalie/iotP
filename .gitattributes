@@ -1,0 +1,6 @@
+# Keep Linux line endings for files run or read by Linux tools, even in a clone made on Windows.
+*.sh            text eol=lf
+Makefile        text eol=lf
+Dockerfile      text eol=lf
+*.yml           text eol=lf
+.env.example    text eol=lf

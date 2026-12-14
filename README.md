@@ -50,7 +50,8 @@ again, so the loop never dies.
 ## Quick start (Docker)
 
 **Requirements:** Linux (or macOS) with `git`, `make`, `sudo`, Docker Engine with the Compose
-plugin, and a [Golemio API key](https://api.golemio.cz/api-keys).
+plugin, and a [Golemio API key](https://api.golemio.cz/api-keys). On Windows, see
+[Windows](#windows) first.
 
 > **Linux and Docker Desktop:** use the native Docker Engine (`docker context use default`).
 > With Docker Desktop's file sharing, ThingsBoard cannot access its `799:799`-owned data
@@ -149,6 +150,54 @@ make logs    # follow the collector logs
 make down    # stop everything (data is kept in ~/.mytb-data)
 ```
 
+## Windows
+
+Run the project inside Linux on your Windows machine: an Ubuntu virtual machine (recommended) or
+WSL2. Native Windows (PowerShell) is not supported, because `make setup` needs Linux tools and
+ThingsBoard's database cannot run on a Windows folder.
+
+### Option A: Ubuntu virtual machine (recommended)
+
+1. Install a hypervisor: VirtualBox, VMware Workstation Player or Hyper-V.
+2. Create an Ubuntu 24.04 VM (Desktop is easiest) with at least **4 GB RAM**, **2 CPUs** and
+   **20 GB disk**. ThingsBoard alone uses about 2 GB of memory.
+3. Inside the VM, install Docker Engine following
+   [Docker's Ubuntu instructions](https://docs.docker.com/engine/install/ubuntu/), then let your
+   user run it without `sudo`:
+
+   ```bash
+   sudo usermod -aG docker $USER     # then log out and back in
+   sudo apt install -y git make
+   ```
+
+4. Follow the [Quick start](#quick-start-docker) inside the VM.
+
+Things to know:
+
+- **Keep the project on the VM's own disk** (e.g. `~/iot-project`). Not in a VirtualBox or VMware
+  shared folder (`/media/sf_...`, `/mnt/hgfs/...`): those don't support the `799:799` owner that
+  ThingsBoard needs.
+- **Opening the dashboard:** ThingsBoard listens only on the VM's own `localhost`. Use a browser
+  inside the VM (Ubuntu Desktop), or tunnel it from Windows and open `http://localhost:8080`
+  there:
+
+  ```bash
+  ssh -L 8080:localhost:8080 <user>@<vm-ip>    # run in Windows PowerShell; needs SSH in the VM
+  ```
+
+- **Data is collected only while the VM is running.** After a pause or reboot, both containers
+  restart by themselves.
+
+### Option B: WSL2
+
+1. In PowerShell as administrator: `wsl --install`, then reboot. This installs Ubuntu.
+2. Install Docker Engine inside Ubuntu as in option A, step 3. Alternatively, use Docker Desktop
+   with "WSL integration" enabled for Ubuntu; if ThingsBoard then fails with
+   `initdb ... Permission denied`, switch to Docker Engine inside Ubuntu.
+3. In the Ubuntu terminal, clone the project into your Linux home (`~/`), **not** under
+   `/mnt/c/...`, and follow the [Quick start](#quick-start-docker).
+4. Open `http://localhost:8080` in your normal Windows browser; WSL forwards it.
+
 ## Running locally (without Docker)
 
 Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
@@ -236,4 +285,5 @@ end-to-end test that starts the real collector process and stops it with SIGTERM
 | `More than 100 full pages` | `GOLEMIO_RANGE` is very large. Raise `GOLEMIO_MAX_PAGES` if that many stations are expected. |
 | `Skipping invalid container ...` warnings | The API returned a malformed record. It's skipped and the rest of the run continues. |
 | Readings arrive in ThingsBoard twice | Two collectors are running, e.g. an old cron job or `make run` alongside Docker. Check `crontab -l` and `pgrep -af iot_project`. |
+| `scripts/setup.sh`: `$'\r': command not found` | The repo was cloned with Windows line endings. Clone it again from inside Linux (VM or WSL), or run `sed -i 's/\r$//' scripts/setup.sh`. |
 | `docker compose build`: `error getting credentials ... gpg: decryption failed` | Docker's credential store (`pass`) is locked. Re-initialise it with a new GPG key (`pass init <key-id>`), or remove `credsStore` from `~/.docker/config.json`. |
